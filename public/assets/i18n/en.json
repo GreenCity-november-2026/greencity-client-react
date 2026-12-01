@@ -61,9 +61,13 @@
   "homepage.eco-news.error": "Failed to load news. Please try again later.",
   "homepage.eco-news.no-news": "No news available at the moment.",
   "homepage.eco-news.read-all": "Read all news",
-  "homepage.subscription.caption": "Receive interesting news",
-  "homepage.subscription.content": "Subscribe for our newsletter and always be up to date with news and updates",
+  "homepage.subscription.caption": "Receive interesting Eco-news",
+  "homepage.subscription.content": "Subscribe to our newsletters to be always updated with latest news",
   "homepage.subscription.placeholder": "Enter your email",
   "homepage.subscription.validation-error": "Please enter a valid email address",
-  "homepage.subscription.button-subscribe": "Subscribe"
+  "homepage.subscription.button-subscribe": "Subscribe",
+  "homepage.subscription.success": "Thank you! You have successfully subscribed.",
+  "homepage.subscription.already-subscribed": "This email is already subscribed.",
+  "homepage.subscription.error": "Something went wrong. Please try again later.",
+  "homepage.subscription.qr-alt": "QR code: scan it to open the registration form"
 }
