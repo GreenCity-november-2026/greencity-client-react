@@ -40,6 +40,32 @@
           text-decoration: underline;
         }
       }
+
+
+       .friends-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+        .add-friend-button {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 24px;
+          height: 24px;
+          border: 1px solid $tertiary-light-grey;
+          border-radius: 50%;
+          color: $tertiary-light-grey;
+          font-size: 18px;
+          line-height: 1;
+          text-decoration: none;
+
+          &:hover {
+            color: $primary-green;
+            border-color: $primary-green;
+          }
+        }
     }
 
     .text-number {

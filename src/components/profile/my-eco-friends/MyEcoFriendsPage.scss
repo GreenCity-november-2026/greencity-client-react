@@ -1,0 +1,100 @@
+@import '../../../styles/responsive.scss';
+
+.my-eco-friends-page {
+  padding: 2rem 0;
+  min-height: 500px;
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+
+  h1 {
+    margin-bottom: 2rem;
+    color: #13aa57;
+    font-size: 2rem;
+    font-weight: 600;
+  }
+
+  .friends-tabs {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid #e6e6e6;
+
+    .tab-button {
+      position: relative;
+      padding: 0.75rem 1.5rem;
+      border: none;
+      background: none;
+      color: #666;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: color 0.3s ease;
+
+      &:hover {
+        color: #13aa57;
+      }
+
+      &.active {
+        color: #13aa57;
+
+        &::after {
+          position: absolute;
+          bottom: -1px;
+          left: 0;
+          width: 100%;
+          height: 3px;
+          background-color: #13aa57;
+          content: '';
+        }
+      }
+    }
+  }
+
+  .friends-content {
+    min-height: 300px;
+
+    h2 {
+      color: #333;
+      font-size: 1.5rem;
+      font-weight: 500;
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .my-eco-friends-page {
+    padding: 1.5rem 0;
+
+    h1 {
+      font-size: 1.6rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .friends-tabs {
+      justify-content: space-between;
+
+      .tab-button {
+        padding: 0.75rem 0.5rem;
+        font-size: 0.9rem;
+      }
+    }
+  }
+}
+
+@media (min-width: 992px) {
+  .my-eco-friends-page {
+    padding: 3rem 0;
+
+    .friends-tabs {
+      .tab-button {
+        padding: 1rem 2rem;
+        font-size: 1.1rem;
+      }
+    }
+  }
+}
