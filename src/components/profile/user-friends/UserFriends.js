@@ -207,12 +207,20 @@ const UserFriends = () => {
         <div className="friends">
           <div className="friends-text">
             <div className="text-main-content">
-              <p className="text-title">
-                {t('profile.my-eco-friends')}
-              </p>
-              <Link className="text-more" to={`/profile/${currentUser?.id}/friends`}>
-                {t('profile.see-all')}
-              </Link>
+              <p className="text-title">{t('profile.my-eco-friends')}</p>
+
+              <div className="friends-actions">
+                <Link className="text-more" to={`/profile/${currentUser?.id}/friends`}>
+                  {t('profile.see-all')}
+                </Link>
+
+                <Link
+                  className="add-friend-button"
+                  to={`/profile/${currentUser?.id}/friends/recommended`}
+                >
+                  +
+                </Link>
+              </div>
             </div>
             <div>
               <span className="text-number">
@@ -229,7 +237,7 @@ const UserFriends = () => {
               alt="arrow previous"
             />
             <div ref={sliderRef} className="friends-images">
-              {usersFriends.map(friend => (
+              {usersFriends.map((friend) => (
                 <div key={friend.id} onClick={() => showFriendsInfo(friend)}>
                   <UserProfileImage
                     imgPath={friend.profilePicturePath}
