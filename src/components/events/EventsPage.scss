@@ -1,6 +1,19 @@
 // Import responsive mixins
 @import '../../styles/responsive.scss';
 
+.events-page-header {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+
+  .events-page-title {
+    margin-bottom: 0;
+  }
+}
+
 .events-page {
   padding: 2rem 0;
 

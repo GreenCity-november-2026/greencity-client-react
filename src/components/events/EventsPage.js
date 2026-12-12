@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Routes, Route, useNavigate, useLocation } from 'react-router-dom';
 import './EventsPage.scss';
+import AuthService from '../../services/auth/AuthService';
+import { useTranslation } from '../../services/translation/TranslationService';
 
 // Import components
 import EventList from './event-list/EventList';
@@ -15,6 +17,8 @@ import AbsenceEvents from './absence-events/AbsenceEvents';
  */
 const EventsPage = () => {
   const navigate = useNavigate();
+  const { t } = useTranslation();
+  const isAuthenticated = AuthService.isAuthenticated();
   const location = useLocation();
   const [activeTab, setActiveTab] = useState('all');
 
@@ -42,7 +46,17 @@ const EventsPage = () => {
   return (
     <div className="events-page">
       <div className="container">
-        <h1 className="events-page-title">Events</h1>
+        <div className="events-page-header">
+          <h1 className="events-page-title">Events</h1>
+          {isAuthenticated && (
+            <button
+              className="primary-global-button btn"
+              onClick={() => navigate('/events/create')}
+            >
+              {t('events.create.button.create-event')}
+            </button>
+          )}
+        </div>
 
         <div className="events-tabs">
           <button

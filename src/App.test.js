@@ -1,8 +1,12 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 
+import App from './App';
+
 jest.mock('./components/home/HomePage', () => () => <div data-testid="home-page">HomePage</div>);
-jest.mock('./components/about/AboutPage', () => () => <div data-testid="about-page">AboutPage</div>);
+jest.mock('./components/about/AboutPage', () => () => (
+  <div data-testid="about-page">AboutPage</div>
+));
 jest.mock('./components/auth/SignIn', () => () => <div data-testid="sign-in">SignIn</div>);
 jest.mock('./components/auth/SignUp', () => () => <div data-testid="sign-up">SignUp</div>);
 jest.mock('./components/auth/ForgotPassword', () => () => <div>ForgotPassword</div>);
@@ -12,7 +16,9 @@ jest.mock('./components/map/MapPage', () => () => <div>MapPage</div>);
 jest.mock('./components/profile/ProfilePage', () => () => <div>ProfilePage</div>);
 jest.mock('./components/events/EventsPage', () => () => <div>EventsPage</div>);
 jest.mock('./components/ubs-user/UbsUserCabinet', () => () => <div>UbsUserCabinet</div>);
-jest.mock('./components/shared/Layout', () => ({ children }) => <div data-testid="layout">{children}</div>);
+jest.mock('./components/shared/Layout', () => ({ children }) => (
+  <div data-testid="layout">{children}</div>
+));
 jest.mock('./contexts/AuthContext', () => ({
   AuthProvider: ({ children }) => <div>{children}</div>,
   useAuth: () => ({
@@ -30,8 +36,7 @@ jest.mock('@react-oauth/google', () => ({
 jest.mock('./config/settings', () => ({
   AUTH_SETTINGS: { googleClientId: 'mock-client-id' }
 }));
-
-import App from './App';
+jest.mock('./components/events/create-event/CreateEvent', () => () => <div>CreateEvent</div>);
 
 describe('App', () => {
   it('renders without crashing', () => {
