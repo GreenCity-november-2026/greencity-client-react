@@ -16,13 +16,24 @@ import MapPage from './components/map/MapPage';
 import ProfilePage from './components/profile/ProfilePage';
 import EventsPage from './components/events/EventsPage';
 import UbsUserCabinet from './components/ubs-user/UbsUserCabinet';
+import CreateEvent from './components/events/create-event/CreateEvent';
 
 // Auth Context
 import { AuthProvider } from './contexts/AuthContext';
 
 // Placeholder components for routes not yet implemented
-const NotFoundPage = () => <div className="container"><h1>404 - Page Not Found</h1><p>The page you are looking for does not exist.</p></div>;
-const CreateNewsPage = () => <div className="container" style={{ padding: '60px 20px' }}><h1>Create News</h1><p>This page is under construction.</p></div>;
+const NotFoundPage = () => (
+  <div className="container">
+    <h1>404 - Page Not Found</h1>
+    <p>The page you are looking for does not exist.</p>
+  </div>
+);
+const CreateNewsPage = () => (
+  <div className="container" style={{ padding: '60px 20px' }}>
+    <h1>Create News</h1>
+    <p>This page is under construction.</p>
+  </div>
+);
 
 function App() {
   // Get the Google client ID from settings
@@ -38,14 +49,13 @@ function App() {
               <Route path="/news" element={<NewsPage />} />
               <Route path="/news/create-news" element={<CreateNewsPage />} />
               <Route path="/news/:id" element={<NewsDetail />} />
+              <Route path="/events/create" element={<CreateEvent />} />
+              <Route path="/events/*" element={<EventsPage />} />
               <Route path="/events/*" element={<EventsPage />} />
               <Route path="/map" element={<MapPage />} />
               <Route path="/about" element={<AboutPage />} />
 
-
               <Route path="/profile/:userId" element={<ProfilePage />} />
-
-
 
               {/* UBS User Cabinet Routes */}
               <Route path="/ubs-user/*" element={<UbsUserCabinet />} />
