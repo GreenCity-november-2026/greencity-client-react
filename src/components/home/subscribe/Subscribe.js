@@ -1,76 +1,97 @@
 import React, { useState } from 'react';
+import { QRCodeSVG } from 'qrcode.react';
 import { useTranslation } from '../../../services/translation/TranslationService';
+import NewsSubscriberService from '../../../services/news/NewsSubscriberService';
 import './Subscribe.scss';
+
+const EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
 const Subscribe = () => {
   const [email, setEmail] = useState('');
   const [emailTouched, setEmailTouched] = useState(false);
-  const [emailValid, setEmailValid] = useState(false);
-  const [subscribed, setSubscribed] = useState(false);
+  const [status, setStatus] = useState('idle');
   const { t } = useTranslation();
 
-  // Email regex pattern
-  const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-
-  const qrCode = 'assets/img/qr-code.png';
-
-  const validateEmail = (value) => {
-    const isValid = value.length > 0 && emailRegex.test(value);
-    setEmailValid(isValid);
-    return isValid;
-  };
+  const emailValid = EMAIL_REGEX.test(email.trim());
+  const registrationUrl = `${window.location.origin}/auth/sign-up`;
 
   const handleEmailChange = (e) => {
-    const newEmail = e.target.value;
-    setEmail(newEmail);
+    setEmail(e.target.value);
     setEmailTouched(true);
-    validateEmail(newEmail);
+    setStatus('idle');
   };
 
-  const subscribeToNewsletter = () => {
-    if (emailValid) {
-      // TODO: Implement real subscription API call
-      setSubscribed(true);
+  const subscribeToNewsletter = async () => {
+    setEmailTouched(true);
+    if (!emailValid || status === 'loading') {
+      return;
+    }
+
+    setStatus('loading');
+    try {
+      await NewsSubscriberService.subscribe(email.trim());
+      setStatus('success');
       setEmail('');
       setEmailTouched(false);
-      setEmailValid(false);
-    } else {
-      setEmailTouched(true);
+    } catch (error) {
+      const alreadySubscribed =
+        error.response?.status === 400 && typeof error.response?.data?.message === 'string';
+      setStatus(alreadySubscribed ? 'exists' : 'error');
     }
   };
+
+  const handleKeyDown = (e) => {
+    if (e.key === 'Enter') {
+      subscribeToNewsletter();
+    }
+  };
+
+  const messages = {
+    success: { text: 'homepage.subscription.success', className: 'success' },
+    exists: { text: 'homepage.subscription.already-subscribed', className: 'error' },
+    error: { text: 'homepage.subscription.error', className: 'error' }
+  };
+  const message = messages[status];
 
   return (
     <div id="subscribe">
       <div id="subscribe-wrapper">
         <div id="qr-code-wrapper">
-          <img src={qrCode} alt="Scan this QR-code To access the mobile version of the app" />
+          <QRCodeSVG
+            value={registrationUrl}
+            size={259}
+            style={{ width: '100%', height: 'auto' }}
+            role="img"
+            aria-label={t('homepage.subscription.qr-alt')}
+          />
         </div>
         <div id="form-wrapper">
           <h2>{t('homepage.subscription.caption')}</h2>
           <p>{t('homepage.subscription.content')}</p>
-          {subscribed && (
-            <p className="subscribe-success">Thank you! You have successfully subscribed.</p>
-          )}
           <div className="form-input">
             <input
               type="email"
               value={email}
               onChange={handleEmailChange}
+              onKeyDown={handleKeyDown}
               placeholder={t('homepage.subscription.placeholder')}
             />
-            <p
-              id="validation-error"
-              className={!emailTouched || emailValid ? 'hidden' : 'visible'}
-            >
+            <p id="validation-error" className={!emailTouched || emailValid ? 'hidden' : 'visible'}>
               {t('homepage.subscription.validation-error')}
             </p>
             <button
-              className="primary-global-button btn"
+              className={`primary-global-button btn ${status === 'loading' ? 'disabled' : ''}`}
               onClick={subscribeToNewsletter}
+              disabled={status === 'loading'}
             >
               {t('homepage.subscription.button-subscribe')}
             </button>
           </div>
+          {message && (
+            <p className={`subscribe-message ${message.className}`} role="status">
+              {t(message.text)}
+            </p>
+          )}
         </div>
       </div>
     </div>
