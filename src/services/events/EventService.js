@@ -137,19 +137,48 @@ class EventService {
   }
 
   /**
+   * Get tags of the EVENT type (initiative types)
+   *
+   * @returns {Promise<Array>} Promise that resolves to a list of { id, name, nameUa }
+   */
+  static async getEventTags() {
+    try {
+      const response = await axios.get(`${API_BASE_URL}/tags/v2/search`, {
+        params: { type: 'EVENT' }
+      });
+      return response.data;
+    } catch (error) {
+      console.error('Error fetching event tags:', error);
+      throw error;
+    }
+  }
+
+  /**
    * Create a new event
    *
-   * @param {Object} eventData - Event data
-   * @returns {Promise<Object>} Promise that resolves to created event
+   * @param {Object} eventData - Event data (see AddEventDtoRequest on the backend)
+   * @param {File[]} images - Up to 5 JPG/PNG images (optional)
+   * @returns {Promise<Object>} Promise that resolves to the created event
    */
-  static async createEvent(eventData) {
+  static async createEvent(eventData, images = []) {
     try {
       // Check if user is authenticated
       if (!AuthService.isAuthenticated()) {
         throw new Error('User must be authenticated to create an event');
       }
 
-      const response = await axios.post(`${EVENTS_LINK}`, eventData);
+      const formData = new FormData();
+      // The JSON part must be sent with the application/json content type
+      formData.append(
+        'addEventDtoRequest',
+        new Blob([JSON.stringify(eventData)], { type: 'application/json' })
+      );
+      images.forEach((image) => formData.append('images', image));
+
+      // Content-Type is not set manually: the browser adds it with the multipart boundary
+      const response = await axios.post(`${EVENTS_LINK}/create`, formData, {
+        headers: { Authorization: `Bearer ${AuthService.getAccessToken()}` }
+      });
       return response.data;
     } catch (error) {
       console.error('Error creating event:', error);

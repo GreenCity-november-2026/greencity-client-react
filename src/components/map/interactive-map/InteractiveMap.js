@@ -1,5 +1,6 @@
 import React, { useState, useCallback, useEffect } from 'react';
 import { GoogleMap, useJsApiLoader, Marker, InfoWindow } from '@react-google-maps/api';
+import { GOOGLE_MAPS_LOADER_OPTIONS } from '../../../config/googleMaps';
 import './InteractiveMap.scss';
 
 // Map container style
@@ -26,10 +27,7 @@ const InteractiveMap = ({
   selectedPlace
 }) => {
   // Load Google Maps API
-  const { isLoaded, loadError } = useJsApiLoader({
-    id: 'google-map-script',
-    googleMapsApiKey: process.env.REACT_APP_GOOGLE_MAPS_API_KEY || ''
-  });
+  const { isLoaded, loadError } = useJsApiLoader(GOOGLE_MAPS_LOADER_OPTIONS);
 
   // State for map instance and selected marker
   const [map, setMap] = useState(null);
@@ -95,12 +93,15 @@ const InteractiveMap = ({
   }, [map, onMapCenterChange]);
 
   // Handle marker click
-  const handleMarkerClick = useCallback((place) => {
-    setSelectedMarker(place);
-    if (onPlaceSelect) {
-      onPlaceSelect(place);
-    }
-  }, [onPlaceSelect]);
+  const handleMarkerClick = useCallback(
+    (place) => {
+      setSelectedMarker(place);
+      if (onPlaceSelect) {
+        onPlaceSelect(place);
+      }
+    },
+    [onPlaceSelect]
+  );
 
   // Update selected marker when selectedPlace changes
   useEffect(() => {
@@ -147,7 +148,9 @@ const InteractiveMap = ({
             }}
             onClick={() => handleMarkerClick(place)}
             icon={{
-              url: place.favorite ? '/assets/img/places/marker-favorite.svg' : '/assets/img/places/marker-default.svg',
+              url: place.favorite
+                ? '/assets/img/places/marker-favorite.svg'
+                : '/assets/img/places/marker-default.svg',
               scaledSize: new window.google.maps.Size(32, 32)
             }}
           />

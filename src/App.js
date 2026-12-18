@@ -16,6 +16,7 @@ import MapPage from './components/map/MapPage';
 import ProfilePage from './components/profile/ProfilePage';
 import EventsPage from './components/events/EventsPage';
 import UbsUserCabinet from './components/ubs-user/UbsUserCabinet';
+import CreateEvent from './components/events/create-event/CreateEvent';
 import MyEcoFriendsPage from './components/profile/my-eco-friends/MyEcoFriendsPage';
 
 // Auth Context
@@ -49,6 +50,8 @@ function App() {
               <Route path="/news" element={<NewsPage />} />
               <Route path="/news/create-news" element={<CreateNewsPage />} />
               <Route path="/news/:id" element={<NewsDetail />} />
+              <Route path="/events/create" element={<CreateEvent />} />
+              <Route path="/events/*" element={<EventsPage />} />
               <Route path="/events/*" element={<EventsPage />} />
               <Route path="/map" element={<MapPage />} />
               <Route path="/about" element={<AboutPage />} />
